@@ -16,7 +16,7 @@ public class IteratedFunctionSystem {
         }
         double sum = transforms.stream().mapToDouble(AffineTransform::probability).sum();
         if (Math.abs(sum - 1.0) > EPS) {
-            throw new IllegalArgumentException("Сумма вероятностей равна не равна 1");
+            throw new IllegalArgumentException("Сумма вероятностей не равна 1");
         }
         this.transforms = List.copyOf(transforms);
     }
